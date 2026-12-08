@@ -43,6 +43,8 @@ npx skills add ghalex/skills -g
 | [`vm-security`](#vm-security) | Audit and harden a Linux VM over SSH, and check it for signs of compromise |
 | [`pr-review`](#pr-review) | Review a GitHub PR in rounds that converge, with the review's memory kept on the PR |
 | [`drawio`](#drawio) | Draw and edit draw.io diagrams as plain XML in one consistent boxes-and-arrows style |
+| [`build-slices`](#build-slices) | Build an issue slice by slice on one branch, one agent per slice, then one PR and a `pr-review` of it |
+| [`build-issue`](#build-issue) | Build an issue with agents on one branch, one agent or one per slice by its size, then one PR and a `pr-review` of it |
 
 ---
 
@@ -367,6 +369,40 @@ npx skills add ghalex/skills --skill drawio
 ```bash
 claude "draw an architecture diagram of this project in docs/architecture.drawio"
 claude "draw how a request gets from the browser to the database"
+```
+
+---
+
+## `build-slices`
+
+Builds an issue or a plan in slices on one branch, with the session as the manager: it cuts the work into slices, asks the open choices one at a time, hands each slice to its own agent one after the other, checks each report, then opens one PR and has a last agent on Opus review it with [`pr-review`](#pr-review). It reports the findings and stops; nothing is fixed until you say so.
+
+**Install:**
+```bash
+npx skills add ghalex/skills --skill build-slices
+```
+
+**Usage:**
+```
+/build-slices 235
+claude "build issue 235 in slices, an agent per slice, then a PR and a review"
+```
+
+---
+
+## `build-issue`
+
+Builds an issue or a plan on one branch, with the session as the manager. It reads the issue and decides its size: a small issue is one slice built by one agent, a larger one is cut into slices with one agent each, one after the other. It asks the open choices one at a time, checks each agent's report, then opens one PR and has a last agent on Opus review it with [`pr-review`](#pr-review). It reports the findings and stops; nothing is fixed until you say so.
+
+**Install:**
+```bash
+npx skills add ghalex/skills --skill build-issue
+```
+
+**Usage:**
+```
+/build-issue 235
+claude "build issue 235 with an agent, then a PR and a review"
 ```
 
 ---
